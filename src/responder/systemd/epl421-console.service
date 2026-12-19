@@ -1,0 +1,21 @@
+[Unit]
+Description=EPL421 localhost-only incident console
+After=network.target epl421-webhook.service
+Wants=epl421-webhook.service
+[Service]
+Type=simple
+User=@RUN_USER@
+Group=@RUN_GROUP@
+WorkingDirectory=/opt/epl421-alerts
+Environment=EPL421_DATA_DIR=/var/lib/epl421-responder
+ExecStart=/usr/bin/python3 /opt/epl421-alerts/respondctl_web.py
+Restart=on-failure
+RestartSec=3
+# No sudo. Writes only to the log directory (manual resolve, clear resolved).
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/epl421-responder
+ProtectHome=true
+PrivateTmp=true
+[Install]
+WantedBy=multi-user.target

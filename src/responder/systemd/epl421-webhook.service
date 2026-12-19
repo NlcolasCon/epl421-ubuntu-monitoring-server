@@ -1,0 +1,18 @@
+[Unit]
+Description=EPL421 webhook and diagnostics
+After=network.target
+[Service]
+Type=simple
+User=@RUN_USER@
+Group=@RUN_GROUP@
+WorkingDirectory=/opt/epl421-alerts
+Environment=EPL421_DATA_DIR=/var/lib/epl421-responder
+ExecStart=/usr/bin/python3 /opt/epl421-alerts/receiver.py
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/epl421-responder
+[Install]
+WantedBy=multi-user.target
